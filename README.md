@@ -22,4 +22,4 @@ See [deployment architecture](docs/architecture.md) for deployment boundaries an
 - `deployments/observability/`: Prometheus scrape and alert-rule examples. Rivergate does not bundle Prometheus, Grafana, or notification delivery.
 - `scripts/dev-init.sh`: explicit local-only credential generation. Secret values are not printed.
 
-The Kubernetes controller is in [`rivergate-operator`](../rivergate-operator) and its chart is in [`rivergate-helm`](../rivergate-helm).
+The application Helm chart and Operator chart are in [`rivergate-helm`](../rivergate-helm); the Kubernetes controller source is in [`rivergate-operator`](../rivergate-operator).

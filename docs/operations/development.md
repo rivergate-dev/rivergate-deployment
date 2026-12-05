@@ -31,25 +31,19 @@ make -C ../rivergate lint
 make -C ../rivergate build
 ```
 
-Dependency integration checks are opt-in and use the local Compose PostgreSQL and Redis:
+Dependency integration checks are opt-in. Use a unique Compose project and ports so the checks get disposable volumes instead of your regular development database:
 
 ```sh
-docker compose up -d --wait postgres redis
-(
-  cd ../rivergate
-  RIVERGATE_INTEGRATION=1 \
-  RIVERGATE_ENV=test \
-  DATABASE_HOST=127.0.0.1 DATABASE_PORT=5432 \
-  DATABASE_NAME=rivergate DATABASE_USER=rivergate \
-  DATABASE_PASSWORD_FILE="$PWD/../rivergate-deployment/.dev/secrets/database_password" \
-  DATABASE_SSLMODE=disable \
-  REDIS_ADDR=127.0.0.1:6379 \
-  REDIS_PASSWORD_FILE="$PWD/../rivergate-deployment/.dev/secrets/redis_password" \
-  go test -count=1 -p 1 -tags=integration ./internal/platform/integration/... ./internal/identity/...
-)
+cd ../rivergate
+COMPOSE_PROJECT_NAME=rivergate-integration \
+POSTGRES_PORT=55432 REDIS_PORT=56379 \
+make test-integration INTEGRATION_DATABASE_PORT=55432 INTEGRATION_REDIS_PORT=56379
+
+# After the run, from rivergate-deployment:
+docker compose -p rivergate-integration -f compose.yaml down --volumes --remove-orphans
 ```
 
-The integration target checks PostgreSQL and Redis connectivity, audit append/hash-chain verification, append-only triggers, signed checkpoint creation, organization/project key wrapping and unwrap, project-key DEK rewrap, and workload identity storage. The updated integration suite now includes organization key rotation; root rotation, scheduled static-secret workflow, worker restart recovery, external checkpoint export, WORM retention, and production database privilege separation still need explicit verification.
+The integration target starts PostgreSQL and Redis on the selected ports and disables Go's test-result cache. It checks audit append/hash-chain verification, append-only triggers, signed checkpoint creation, tenant identity authorization, key hierarchy and project-key rewrap, dynamic credentials, and static schedule due-request creation/duplicate suppression/audit integrity. Root rotation, full scheduled-secret replacement workflow, worker restart recovery, external checkpoint export, WORM retention, and production database privilege separation still need explicit verification.
 
 Phase 2 identity integration coverage exercises synthetic OIDC identity/session persistence, organization ownership, role assignment, default-deny secret-value decisions, and audit-chain verification. It does not contact an identity provider. The legacy bootstrap-claim behavior has been retired; the replacement local bootstrap and Keycloak flow need dedicated tests and a disposable operational smoke before sign-off.
 

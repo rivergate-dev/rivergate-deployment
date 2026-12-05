@@ -21,7 +21,7 @@ The local key provider uses a separately mounted protected root-key directory sh
 
 ## Helm/Kubernetes
 
-The current `rivergate-helm` repository contains the Kubernetes Operator chart only. It does not deploy the API, worker, or dashboard. A Rivergate application chart remains future work; it must keep API and worker service accounts separate and never mount encryption root keys into the dashboard or Operator.
+The `rivergate-helm` repository now contains an initial application chart for the API, worker, migration job, and authenticated dashboard, separate from the Operator chart. Chart lint/render passed on 2026-12-05; a live cluster install/upgrade/recovery smoke remains open before it is supported. The chart uses separate service accounts, prepares owner-only root-key files in memory-backed volumes for API/worker only, and does not deploy PostgreSQL or Redis.
 
 PostgreSQL and Redis may be external or bundled as optional dependencies. Values must make each dependency independently configurable. For production HA, external managed databases are recommended; bundled subcharts are an operational convenience, not an implicit production architecture. NetworkPolicy restricts API/worker to required endpoints. Ingress TLS and internal TLS configuration are explicit.
 
