@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: rivergate-deployment
+      - uses: actions/checkout@v7
+        with:
+          repository: rivergate-dev/rivergate
+          path: rivergate
+      - run: ./scripts/dev-init.sh
+        working-directory: rivergate-deployment
+      - run: docker compose config --quiet
+        working-directory: rivergate-deployment
