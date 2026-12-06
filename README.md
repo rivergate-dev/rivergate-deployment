@@ -12,7 +12,7 @@ make up
 
 `make up` initializes local credentials on a fresh workspace and starts PostgreSQL, Redis, the API, worker, and dashboard. Run `make dev-init` directly only when initializing a fresh deployment checkout. It refuses to overwrite existing credentials. Open the dashboard at `http://127.0.0.1:5173` and the API health endpoint at `http://127.0.0.1:8080/health/live`.
 
-Use `make bootstrap-admin` to create the one-time local administrator. Stop the stack with `make down`. See [local development](docs/operations/development.md) for setup, configuration, and integration-test instructions and [THOTH verification](docs/operations/phase-8-observability.md) for telemetry checks.
+Use `make bootstrap-admin` to create the one-time local administrator. Stop the stack with `make down`. See [local development](docs/operations/development.md) for setup, configuration, and integration-test instructions and [OSIRIS verification](docs/operations/phase-8-observability.md) for telemetry checks.
 
 See [deployment architecture](docs/architecture.md) for deployment boundaries and remaining production work.
 

@@ -1,5 +1,5 @@
 groups:
-  - name: rivergate-thoth
+  - name: rivergate-osiris
     rules:
       - alert: RivergateAPI5xxElevated
         expr: sum by (job, instance) (rate(rivergate_http_requests_total{job="rivergate-api",status_class="5xx"}[5m])) > 0.1

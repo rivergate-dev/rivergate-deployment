@@ -47,7 +47,7 @@ The integration target starts PostgreSQL and Redis on the selected ports and dis
 
 Phase 2 identity integration coverage exercises synthetic OIDC identity/session persistence, organization ownership, role assignment, default-deny secret-value decisions, and audit-chain verification. It does not contact an identity provider. The legacy bootstrap-claim behavior has been retired; the replacement local bootstrap and Keycloak flow need dedicated tests and a disposable operational smoke before sign-off.
 
-Phase 8 provides low-cardinality API/worker HTTP, PostgreSQL, Redis, pool and rotation metrics. Prometheus-compatible endpoints bind privately. Set `OTEL_EXPORTER_OTLP_ENDPOINT` or per-signal OTLP endpoints to export logs, metrics and sampled traces. The system-admin-only THOTH view reports live component health, pool measurements, rotation state and worker job outcomes. Values are current/process-lifetime; they are not retained history. See the [Phase 8 observability guide](phase-8-observability.md).
+Phase 8 provides low-cardinality API/worker HTTP, PostgreSQL, Redis, pool and rotation metrics. Prometheus-compatible endpoints bind privately. Set `OTEL_EXPORTER_OTLP_ENDPOINT` or per-signal OTLP endpoints to export logs, metrics and sampled traces. The system-admin-only OSIRIS view reports live component health, pool measurements, rotation state and worker job outcomes. Values are current/process-lifetime; they are not retained history. See the [Phase 8 observability guide](phase-8-observability.md).
 
 ## Configuration
 
