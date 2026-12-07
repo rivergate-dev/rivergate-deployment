@@ -73,7 +73,7 @@ services:
     build:
       context: ../rivergate
       dockerfile: Dockerfile
-    command: ["/app/rivergate-server"]
+    command: ["/app/rivergate-api"]
     environment:
       <<: *app-env
       HTTP_ADDR: :8080
