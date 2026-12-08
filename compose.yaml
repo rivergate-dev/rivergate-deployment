@@ -78,6 +78,7 @@ services:
       <<: *app-env
       HTTP_ADDR: :8080
       DASHBOARD_URL: ${DASHBOARD_URL:-http://127.0.0.1:5173}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://127.0.0.1:8080}
       METRICS_ADDR: :9464
       WORKER_HEALTH_URL: http://worker:8081/health/ready
       OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
