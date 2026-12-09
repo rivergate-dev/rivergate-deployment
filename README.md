@@ -12,7 +12,7 @@ make up
 
 `make up` initializes local credentials on a fresh workspace and starts PostgreSQL, Redis, the API, worker, and dashboard. Run `make dev-init` directly only when initializing a fresh deployment checkout. It refuses to overwrite existing credentials. Open the dashboard at `http://127.0.0.1:5173` and the API health endpoint at `http://127.0.0.1:8080/health/live`.
 
-The local stack provisions an owner-only OSIRIS backup key and persistent private backup directory. Use `make bootstrap-admin` to create the one-time local administrator. Stop the stack with `make down`. See [local development](docs/operations/development.md) for setup, configuration, and integration-test instructions, [OSIRIS verification](docs/operations/phase-8-observability.md) for telemetry checks, and the core [backup and recovery guide](../rivergate/docs/operations/osiris-recovery.md) for restore procedures.
+The local stack provisions an owner-only platform backup key and persistent private backup directory. Use `make bootstrap-admin` to create the one-time local administrator. Stop the stack with `make down`. See [local development](docs/operations/development.md) for setup, configuration, and integration-test instructions, [OSIRIS verification](docs/operations/phase-8-observability.md) for telemetry checks, and the core [platform recovery guide](../rivergate/docs/operations/platform-recovery.md) for restore procedures.
 
 See [deployment architecture](docs/architecture.md) for deployment boundaries and remaining production work.
 
