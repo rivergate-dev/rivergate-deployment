@@ -22,8 +22,12 @@ redis_password=$(openssl rand -hex 32)
 
 printf '%s\n' "$db_password" > "$secret_dir/database_password"
 printf '%s\n' "$redis_password" > "$secret_dir/redis_password"
+openssl rand -out "$secret_dir/osiris_backup_key" 32
 printf 'user default on >%s ~* &* +@all\n' "$redis_password" > "$secret_dir/redis_acl"
 chmod 444 "$secret_dir/database_password" "$secret_dir/redis_password" "$secret_dir/redis_acl"
+chmod 600 "$secret_dir/osiris_backup_key"
+mkdir -p "$root_dir/.dev/osiris-backups"
+chmod 700 "$root_dir/.dev/osiris-backups"
 
 printf 'LOCAL_UID=%s\nLOCAL_GID=%s\n' "$(id -u)" "$(id -g)" > "$root_dir/.env"
 chmod 600 "$root_dir/.env"

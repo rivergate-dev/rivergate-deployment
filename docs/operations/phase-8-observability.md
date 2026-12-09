@@ -1,4 +1,4 @@
-# Phase 8: OSIRIS observability
+# Phase 8: OSIRIS — Observability, Backup & Disaster Recovery
 
 **Status:** The developer reported the automated test, integration, lint, build and Compose configuration checks passing on 2026-12-04. The local Compose telemetry and dashboard checks below remain to be run before marking Phase 8 operationally verified.
 
@@ -45,7 +45,7 @@ docker compose exec api wget -qO- http://127.0.0.1:9464/metrics | grep -E 'river
 docker compose exec worker wget -qO- http://127.0.0.1:9464/metrics | grep -E 'rivergate_(http_|postgres_|redis_|worker_|pool_|rotation_)'
 ```
 
-Sign in as a Rivergate system administrator and open **OSIRIS · Observability**. Confirm the API, worker, PostgreSQL and Redis status, pool snapshots, aggregate rotation state, worker job table and exporter configuration. Generate safe API requests and confirm API counts and latency change. Verify counts reset after a process restart. Stop the worker and confirm health and worker job telemetry become unavailable; restart it and confirm they recover. Exercise a disposable key rotation and scheduled secret replacement if those workflows have been configured; confirm aggregate counts and job metrics change without exposing values.
+Sign in as a Rivergate system administrator and open **OSIRIS · Observability, Backup & Disaster Recovery**. Confirm the API, worker, PostgreSQL and Redis status, pool snapshots, ANUBIS rotation and HORUS certificate lifecycle signals, worker job table and exporter configuration. Generate safe API requests and confirm API counts and latency change. Verify counts reset after a process restart. Stop the worker and confirm health and worker job telemetry become unavailable; restart it and confirm they recover. Exercise a disposable key rotation and scheduled secret replacement if those workflows have been configured; confirm aggregate counts and job metrics change without exposing values. The page also reports OSIRIS encrypted backup freshness, verification state and restore results when recovery storage is configured.
 
 Current alert conditions include API 5xx since API start, PostgreSQL pool at or above 90% capacity, Redis pool timeouts since process start, worker job failures since worker start, pending dynamic-credential revocations and failed dynamic leases in the last 24 hours. Use disposable local data for failure exercises.
 
